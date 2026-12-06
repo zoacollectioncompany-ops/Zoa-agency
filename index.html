@@ -285,6 +285,21 @@ footer{padding:56px 60px 40px;border-top:1px solid var(--border);}
 .swrap.on .si:nth-child(8){opacity:1;transform:none;transition-delay:.49s;}
 @keyframes up{from{opacity:0;transform:translateY(30px);}to{opacity:1;transform:translateY(0);}}
 
+/* ZOA STUDIO */
+.zs-head{display:flex;justify-content:space-between;align-items:flex-end;gap:32px;margin-bottom:56px;}
+.zs-lead{max-width:460px;font-size:13px;line-height:1.9;color:var(--gray);margin:0;}
+.zs-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:24px;}
+.zs-card{display:block;background:var(--bg2);border:1px solid var(--border);text-decoration:none;color:inherit;overflow:hidden;transition:border-color .3s,transform .3s;}
+.zs-card:hover{border-color:rgba(245,244,240,.28);transform:translateY(-4px);}
+.zs-card img{display:block;width:100%;height:auto;aspect-ratio:4/3;object-fit:cover;}
+.zs-body{padding:26px 28px 30px;}
+.zs-name{font-family:'Syne',sans-serif;font-size:17px;font-weight:700;margin-bottom:10px;}
+.zs-desc{font-size:12px;line-height:1.8;color:var(--gray);margin-bottom:18px;}
+.zs-go{font-size:10px;letter-spacing:.18em;text-transform:uppercase;color:var(--white);}
+.zs-foot{display:flex;align-items:center;gap:28px;flex-wrap:wrap;margin-top:40px;}
+.zs-note{font-size:12px;color:var(--gray);}
+@media(max-width:900px){.zs-head{flex-direction:column;align-items:flex-start;}.zs-grid{grid-template-columns:1fr;}}
+
 /* RESPONSIVE */
 @media(max-width:900px){
   nav{padding:20px 24px;}.nav-links{display:none;}
@@ -604,6 +619,7 @@ html.js3d body.ready .hero .h-demo{opacity:calc(1 - var(--sp,0)*1.6);transform:n
   <ul class="nav-links" id="navLinks">
     <li><a href="#services">Hizmetler</a></li>
     <li><a href="portfolio.html" class="to-pf">Portföy</a></li>
+    <li><a href="#studio">ZOA Studio</a></li>
     <li><a href="#process">Süreç</a></li>
     <li><a href="#why">Neden ZOA</a></li>
     <li><a href="#contact">İletişim</a></li>
@@ -684,6 +700,27 @@ html.js3d body.ready .hero .h-demo{opacity:calc(1 - var(--sp,0)*1.6);transform:n
 
 <div class="hr"></div>
 
+<section id="studio">
+  <div class="zs-head rv">
+    <div>
+      <div class="stag" id="zsTag">ZOA Studio</div>
+      <h2 class="stitle" id="zsTitle">Markanıza Özel<br><span class="g">İçerik Paketleri</span></h2>
+    </div>
+    <p class="zs-lead" id="zsLead">Markanızı anlatın, biz sosyal medya içeriğinizi markanızın diliyle tasarlayalım. Tek dosya, 5 günde teslim. Paylaşımı siz yaparsınız.</p>
+  </div>
+  <div class="zs-grid swrap">
+    <a class="zs-card si" href="https://www.etsy.com/shop/ZoaStudioCo" target="_blank" rel="noopener"><img src="assets/studio/pack-starter.webp" alt="Starter Pack: 8 custom Instagram posts" width="960" height="720" loading="lazy"><div class="zs-body"><div class="zs-name">Starter Paket</div><div class="zs-desc">8 Instagram postu, her biri için caption ve Canva linki.</div><div class="zs-go">Etsy'de Gör ↗</div></div></a>
+    <a class="zs-card si" href="https://www.etsy.com/shop/ZoaStudioCo" target="_blank" rel="noopener"><img src="assets/studio/pack-standard.webp" alt="Standard Pack: 12 posts and 8 stories" width="960" height="720" loading="lazy"><div class="zs-body"><div class="zs-name">Standard Paket</div><div class="zs-desc">12 Instagram postu ve 8 story, caption ve Canva linki.</div><div class="zs-go">Etsy'de Gör ↗</div></div></a>
+    <a class="zs-card si" href="https://www.etsy.com/shop/ZoaStudioCo" target="_blank" rel="noopener"><img src="assets/studio/pack-plus.webp" alt="Plus Pack: 20 feed posts, 12 stories, 4 reel covers" width="960" height="720" loading="lazy"><div class="zs-body"><div class="zs-name">Plus Paket</div><div class="zs-desc">20 Instagram postu, 12 story ve 4 reel kapağı, caption ve Canva linki.</div><div class="zs-go">Etsy'de Gör ↗</div></div></a>
+  </div>
+  <div class="zs-foot rv">
+    <a href="https://www.etsy.com/shop/ZoaStudioCo" target="_blank" rel="noopener" class="btn-f" id="zsBtn">ZOA Studio'yu Etsy'de Aç</a>
+    <span class="zs-note" id="zsNote">Paketler Etsy üzerinden, siparişe özel hazırlanır.</span>
+  </div>
+</section>
+
+<div class="hr"></div>
+
 <section id="process">
   <div class="rv">
     <div class="stag" id="procTag">Çalışma Sürecimiz</div>
@@ -751,6 +788,7 @@ html.js3d body.ready .hero .h-demo{opacity:calc(1 - var(--sp,0)*1.6);transform:n
       <div class="ft-links" id="footLinks">
         <a href="#services">Hizmetler</a>
         <a href="portfolio.html" class="to-pf">Portföy</a>
+        <a href="#studio">ZOA Studio</a>
         <a href="#process">Süreç</a>
         <a href="#why">Neden ZOA</a>
         <a href="#contact">İletişim</a>
@@ -856,7 +894,8 @@ document.querySelectorAll('.rv,.swrap').forEach(el=>io.observe(el));
 
 // LANG
 const T={
-  tr:{nav:['Hizmetler','Portföy','Süreç','Neden ZOA','İletişim'],cta:'Teklif Al',eye:'Markanızın Dijital Operasyon Merkezi',h1:'Markanıza Özel<br><span class="nw">Dijital Sistemler</span><br>Kuruyoruz.',desc:'Web site, reklam, SEO, içerik ve otomasyon süreçlerini tek çatı altında yöneten<br><strong>modern büyüme altyapıları oluşturuyoruz.</strong>',c1:'Teklif Al',c2:'Hizmetleri Gör',aTag:'Hakkımızda',aTitle:'Biz Kimiz?<br><span class="g">Ne Yapıyoruz?</span>',p1:'ZOA Agency, markaların dijital dünyada <strong>profesyonel, güvenilir ve satış odaklı</strong> bir kimlik kazanması için kurulmuş modern bir dijital büyüme ajansıdır.',p2:'Farklı kişilerle uğraşmak yerine, <strong>web sitesi, yazılım, e-ticaret, sosyal medya, reklam ve SEO</strong> süreçlerini tek çatı altında yönetiyoruz.',s2:'Çatı Altında Tam Dijital Çözüm',s3:'Ölçülebilir Büyüme',s1:'Hizmet Alanı',sN2:'TEK',sTag:'Hizmetlerimiz',sTitle:'Tek Çatı Altında<br><span class="g">Her Şey</span>',sMore:'Teklif Al →',sv:['Satış Odaklı Web Sistemleri','Yazılım Geliştirme','E-Ticaret Kurulumu','Mobil Uygulama','Sosyal Medya Yönetimi','Dijital Pazarlama','SEO Yönetimi','Entegrasyonlar'],sd:['Premium görünen, hızlı çalışan ve lead toplayan modern web altyapıları.','CRM, randevu sistemi, teklif paneli, otomasyon. İşletmene özel çözümler.','Online satış altyapısı, ödeme sistemi ve pazaryeri entegrasyonları.','Markanıza özel iOS ve Android uygulama geliştirme projeleri.','İçerik planı, post tasarımı, reels fikirleri, marka dili ve hesap yönetimi.','Google Ads, Meta Ads, reklam stratejisi. Satış ve lead odaklı büyüme.','Teknik SEO, içerik stratejisi ve anahtar kelime çalışmalarıyla organik büyüme.','Pazaryeri, muhasebe, XML, kargo, ödeme sistemi ve e-arşiv bağlantıları.'],pTag:'Çalışma Sürecimiz',pTitle:'Nasıl <span class="g">Çalışıyoruz?</span>',pt:['Keşif & Analiz','Strateji','Uygulama','Büyüme'],pd:['Marka, hedef kitle ve rekabet analizi yapıyoruz.','Markaya özel dijital büyüme planı oluşturuyoruz.','Tasarım, geliştirme ve yayına alma süreçlerini tamamlıyoruz.','Sürekli optimizasyon ve raporlamayla büyüme sağlıyoruz.'],wTag:'Neden ZOA?',wQ:'Çoğu marka neden büyüyemiyor?',ctaE:'Sisteminizi Birlikte Kuralım',ctaH:'Büyümeye<br><span class="g">Hazır</span><br>Mısın?',cb1:'İletişime Geç',cb2:'@zoa.agency →',fc:'© 2025 ZOA Agency. Tüm hakları saklıdır.',
+  tr:{nav:['Hizmetler','Portföy','ZOA Studio','Süreç','Neden ZOA','İletişim'],cta:'Teklif Al',eye:'Markanızın Dijital Operasyon Merkezi',h1:'Markanıza Özel<br><span class="nw">Dijital Sistemler</span><br>Kuruyoruz.',desc:'Web site, reklam, SEO, içerik ve otomasyon süreçlerini tek çatı altında yöneten<br><strong>modern büyüme altyapıları oluşturuyoruz.</strong>',c1:'Teklif Al',c2:'Hizmetleri Gör',aTag:'Hakkımızda',aTitle:'Biz Kimiz?<br><span class="g">Ne Yapıyoruz?</span>',p1:'ZOA Agency, markaların dijital dünyada <strong>profesyonel, güvenilir ve satış odaklı</strong> bir kimlik kazanması için kurulmuş modern bir dijital büyüme ajansıdır.',p2:'Farklı kişilerle uğraşmak yerine, <strong>web sitesi, yazılım, e-ticaret, sosyal medya, reklam ve SEO</strong> süreçlerini tek çatı altında yönetiyoruz.',s2:'Çatı Altında Tam Dijital Çözüm',s3:'Ölçülebilir Büyüme',s1:'Hizmet Alanı',sN2:'TEK',sTag:'Hizmetlerimiz',sTitle:'Tek Çatı Altında<br><span class="g">Her Şey</span>',sMore:'Teklif Al →',sv:['Satış Odaklı Web Sistemleri','Yazılım Geliştirme','E-Ticaret Kurulumu','Mobil Uygulama','Sosyal Medya Yönetimi','Dijital Pazarlama','SEO Yönetimi','Entegrasyonlar'],sd:['Premium görünen, hızlı çalışan ve lead toplayan modern web altyapıları.','CRM, randevu sistemi, teklif paneli, otomasyon. İşletmene özel çözümler.','Online satış altyapısı, ödeme sistemi ve pazaryeri entegrasyonları.','Markanıza özel iOS ve Android uygulama geliştirme projeleri.','İçerik planı, post tasarımı, reels fikirleri, marka dili ve hesap yönetimi.','Google Ads, Meta Ads, reklam stratejisi. Satış ve lead odaklı büyüme.','Teknik SEO, içerik stratejisi ve anahtar kelime çalışmalarıyla organik büyüme.','Pazaryeri, muhasebe, XML, kargo, ödeme sistemi ve e-arşiv bağlantıları.'],pTag:'Çalışma Sürecimiz',pTitle:'Nasıl <span class="g">Çalışıyoruz?</span>',pt:['Keşif & Analiz','Strateji','Uygulama','Büyüme'],pd:['Marka, hedef kitle ve rekabet analizi yapıyoruz.','Markaya özel dijital büyüme planı oluşturuyoruz.','Tasarım, geliştirme ve yayına alma süreçlerini tamamlıyoruz.','Sürekli optimizasyon ve raporlamayla büyüme sağlıyoruz.'],wTag:'Neden ZOA?',wQ:'Çoğu marka neden büyüyemiyor?',ctaE:'Sisteminizi Birlikte Kuralım',ctaH:'Büyümeye<br><span class="g">Hazır</span><br>Mısın?',cb1:'İletişime Geç',cb2:'@zoa.agency →',fc:'© 2025 ZOA Agency. Tüm hakları saklıdır.',
+    zs:{tag:'ZOA Studio',title:'Markanıza Özel<br><span class="g">İçerik Paketleri</span>',lead:'Markanızı anlatın, biz sosyal medya içeriğinizi markanızın diliyle tasarlayalım. Tek dosya, 5 günde teslim. Paylaşımı siz yaparsınız.',cards:[['Starter Paket','8 Instagram postu, her biri için caption ve Canva linki.'],['Standard Paket','12 Instagram postu ve 8 story, caption ve Canva linki.'],['Plus Paket','20 Instagram postu, 12 story ve 4 reel kapağı, caption ve Canva linki.']],go:"Etsy'de Gör ↗",btn:"ZOA Studio'yu Etsy'de Aç",note:'Paketler Etsy üzerinden, siparişe özel hazırlanır.'},
     posT:'İşletmenizin operasyonuna uygun<br><span class="nw">dijital sistemler geliştiriyoruz.</span>',
     posS:'Reklam, içerik ve web altyapılarını tek sistemde birleştiriyoruz. Tek noktadan yönetim, maksimum dönüşüm.',
     probList:['Web sitesi ayrı kişi','Reklamcı ayrı kişi','Tasarımcı ayrı kişi','SEO başka ekip'],
@@ -867,7 +906,8 @@ const T={
     ftSvs:'Web • Yazılım • Reklam • SEO',ftLoc:'İzmir / Remote Worldwide',
     ftColT1:'Hızlı Erişim',ftColT2:'İletişim',
     ftQuote:'"Let\'s build your growth system."'},
-  en:{nav:['Services','Portfolio','Process','Why ZOA','Contact'],cta:'Get a Quote',eye:"Your Brand\'s Digital Growth Partner",h1:'We create<br><span class="nw">Digital Systems</span><br>for your brand.',desc:'Web, ads, SEO, content and automation — all managed under one roof.<br><strong>We build modern digital growth systems for your brand.</strong>',c1:'Get a Quote',c2:'See Services',aTag:'About Us',aTitle:'Who We Are<br><span class="g">& What We Do</span>',p1:'ZOA Agency is a modern digital growth agency helping brands build a <strong>professional, trustworthy, and sales-focused</strong> digital presence.',p2:'No more juggling different freelancers — we manage your <strong>website, software, e-commerce, social media, ads and SEO</strong> all in one place.',s2:'All Services, One Team',s3:'Measurable Growth',s1:'Service Areas',sN2:'ONE',sTag:'Our Services',sTitle:'Everything<br><span class="g">in One Place</span>',sMore:'Get a Quote →',sv:['Sales-Driven Websites','Custom Software','E-Commerce Setup','Mobile App Development','Social Media Management','Digital Marketing','SEO Management','System Integrations'],sd:['Fast, modern websites built to look premium and generate leads.','CRM, booking systems, quote tools and automation — tailored to your business.','Full online store setup with payment systems and marketplace connections.','Custom iOS and Android apps designed specifically for your brand.','Content planning, post design, reels ideas, brand voice and account management.','Google Ads, Meta Ads and campaign strategy focused on sales and leads.','Technical SEO, content strategy and keyword research for organic growth.','Marketplace, accounting, XML, shipping, payment and e-archive integrations.'],pTag:'Our Process',pTitle:'How We <span class="g">Work</span>',pt:['Discovery & Analysis','Strategy','Build & Launch','Growth'],pd:['We analyze your brand, target audience and competitors to identify digital opportunities.','We craft a custom digital growth plan with clear goals and a roadmap.','We design, develop and launch everything quickly without compromising quality.','We continuously optimize, report and improve to deliver measurable results.'],wTag:'Why ZOA?',wQ:'Why do most brands struggle to grow online?',ctaE:"Let\'s Build Something Together",ctaH:'Ready To<br><span class="g">Grow</span><br>Online?',cb1:'Get in Touch',cb2:'@zoa.agency →',fc:'© 2025 ZOA Agency. All rights reserved.',
+  en:{nav:['Services','Portfolio','ZOA Studio','Process','Why ZOA','Contact'],cta:'Get a Quote',eye:"Your Brand\'s Digital Growth Partner",h1:'We create<br><span class="nw">Digital Systems</span><br>for your brand.',desc:'Web, ads, SEO, content and automation — all managed under one roof.<br><strong>We build modern digital growth systems for your brand.</strong>',c1:'Get a Quote',c2:'See Services',aTag:'About Us',aTitle:'Who We Are<br><span class="g">& What We Do</span>',p1:'ZOA Agency is a modern digital growth agency helping brands build a <strong>professional, trustworthy, and sales-focused</strong> digital presence.',p2:'No more juggling different freelancers — we manage your <strong>website, software, e-commerce, social media, ads and SEO</strong> all in one place.',s2:'All Services, One Team',s3:'Measurable Growth',s1:'Service Areas',sN2:'ONE',sTag:'Our Services',sTitle:'Everything<br><span class="g">in One Place</span>',sMore:'Get a Quote →',sv:['Sales-Driven Websites','Custom Software','E-Commerce Setup','Mobile App Development','Social Media Management','Digital Marketing','SEO Management','System Integrations'],sd:['Fast, modern websites built to look premium and generate leads.','CRM, booking systems, quote tools and automation — tailored to your business.','Full online store setup with payment systems and marketplace connections.','Custom iOS and Android apps designed specifically for your brand.','Content planning, post design, reels ideas, brand voice and account management.','Google Ads, Meta Ads and campaign strategy focused on sales and leads.','Technical SEO, content strategy and keyword research for organic growth.','Marketplace, accounting, XML, shipping, payment and e-archive integrations.'],pTag:'Our Process',pTitle:'How We <span class="g">Work</span>',pt:['Discovery & Analysis','Strategy','Build & Launch','Growth'],pd:['We analyze your brand, target audience and competitors to identify digital opportunities.','We craft a custom digital growth plan with clear goals and a roadmap.','We design, develop and launch everything quickly without compromising quality.','We continuously optimize, report and improve to deliver measurable results.'],wTag:'Why ZOA?',wQ:'Why do most brands struggle to grow online?',ctaE:"Let\'s Build Something Together",ctaH:'Ready To<br><span class="g">Grow</span><br>Online?',cb1:'Get in Touch',cb2:'@zoa.agency →',fc:'© 2025 ZOA Agency. All rights reserved.',
+    zs:{tag:'ZOA Studio',title:'Custom Content<br><span class="g">Packs for Your Brand</span>',lead:'Tell us about your business and we design your social media content in your brand style. One file, delivered in 5 days. You post it yourself.',cards:[['Starter Pack','8 Instagram posts, with a caption for each and a Canva link.'],['Standard Pack','12 Instagram posts and 8 stories, with captions and a Canva link.'],['Plus Pack','20 Instagram posts, 12 stories and 4 reel covers, with captions and a Canva link.']],go:'View on Etsy ↗',btn:'Open ZOA Studio on Etsy',note:'Packs are made to order and sold through Etsy.'},
     posT:'Digital systems built around<br><span class="nw">your business operations.</span>',
     posS:'We bring together your ads, content and web infrastructure into one unified system — less complexity, more results.',
     probList:['Website handled by one person','Ads handled by another','Design by someone else','SEO by a different team'],
@@ -903,6 +943,16 @@ function setLang(l){
   document.querySelectorAll('.sv-desc').forEach((el,i)=>{if(t.sd[i])el.textContent=t.sd[i];});
   document.querySelectorAll('.pr-t').forEach((el,i)=>{if(t.pt[i])el.textContent=t.pt[i];});
   document.querySelectorAll('.pr-d').forEach((el,i)=>{if(t.pd[i])el.textContent=t.pd[i];});
+  // ZOA Studio
+  if(t.zs){
+    if(_('zsTag')) _('zsTag').textContent=t.zs.tag;
+    if(_('zsTitle')) _('zsTitle').innerHTML=t.zs.title;
+    if(_('zsLead')) _('zsLead').textContent=t.zs.lead;
+    if(_('zsBtn')) _('zsBtn').textContent=t.zs.btn;
+    if(_('zsNote')) _('zsNote').textContent=t.zs.note;
+    document.querySelectorAll('.zs-card').forEach((c,i)=>{const d=t.zs.cards[i];if(!d)return;
+      c.querySelector('.zs-name').textContent=d[0];c.querySelector('.zs-desc').textContent=d[1];c.querySelector('.zs-go').textContent=t.zs.go;});
+  }
   // Pos banner
   if(_('posT')) _('posT').innerHTML=t.posT;
   if(_('posS')) _('posS').textContent=t.posS;
@@ -928,7 +978,7 @@ function setLang(l){
   if(_('ftColT2')) _('ftColT2').textContent=t.ftColT2;
   if(_('ftQuote')) _('ftQuote').textContent=t.ftQuote;
   // Footer links
-  const flLinks=[['Hizmetler','Services'],['Portföy','Portfolio'],['Süreç','Process'],['Neden ZOA','Why ZOA'],['İletişim','Contact'],['Instagram','Instagram']];
+  const flLinks=[['Hizmetler','Services'],['Portföy','Portfolio'],['ZOA Studio','ZOA Studio'],['Süreç','Process'],['Neden ZOA','Why ZOA'],['İletişim','Contact'],['Instagram','Instagram']];
   document.querySelectorAll('#footLinks a').forEach((a,i)=>{if(flLinks[i]) a.textContent=l==='tr'?flLinks[i][0]:flLinks[i][1];});
 }
 
