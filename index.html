@@ -1454,10 +1454,13 @@ requestAnimationFrame(frame);
 (function(){
   function lang(){var r=document.getElementById('htmlRoot');return r&&r.lang==='tr'?'tr':'en';}
   function go(cat){location.href='portfolio.html?lang='+lang()+(cat?'#'+cat:'');}
+  /* Social media and digital marketing cards open the Packs page instead */
+  var PK={'sosyal-medya':1,'dijital-pazarlama':1};
+  function open(c){if(PK[c.getAttribute('data-cat')])location.href='packs.html?lang='+lang();else go('');}
   document.querySelectorAll('.sv-card[data-cat]').forEach(function(c){
-    c.setAttribute('aria-label',(c.querySelector('.sv-name')||c).textContent.trim()+' — portfolio');
-    c.addEventListener('click',function(){go('');});
-    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();go('');}});
+    c.setAttribute('aria-label',(c.querySelector('.sv-name')||c).textContent.trim()+(PK[c.getAttribute('data-cat')]?' — packs':' — portfolio'));
+    c.addEventListener('click',function(){open(c);});
+    c.addEventListener('keydown',function(e){if(e.key==='Enter'||e.key===' '){e.preventDefault();open(c);}});
   });
   document.querySelectorAll('a.to-pf').forEach(function(a){
     a.addEventListener('click',function(e){e.preventDefault();go('');});
