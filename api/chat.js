@@ -62,7 +62,7 @@ async function call(token, model, messages, lang, maxTokens) {
 async function ask(token, messages, lang, maxTokens) {
   let last;
   for (let i = pick; i < MODELS.length; i++) {
-    try { const out = await call(token, MODELS[i], messages, lang, maxTokens); pick = i; return out; }
+    try { const out = await call(token, MODELS[i], messages, lang, maxTokens); if (out) { pick = i; return out; } last = new Error('empty reply ' + MODELS[i]); }
     catch (e) { last = e; if (e.status !== 403 && e.status !== 404 && e.status !== 400) throw e; }
   }
   throw last;
@@ -83,7 +83,8 @@ module.exports = async (req, res) => {
     }
     try {
       const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 200) : 'Hangi hizmetleri veriyorsunuz?';
-      return res.status(200).json({ ok: true, model: MODELS[pick], reply: await ask(token, [{ role: 'user', content: q }], req.query.lang === 'en' ? 'en' : 'tr', 300) });
+      const reply = await ask(token, [{ role: 'user', content: q }], req.query.lang === 'en' ? 'en' : 'tr', 900);
+      return res.status(200).json({ ok: true, model: MODELS[pick], reply });
     } catch (e) { return res.status(200).json({ ok: false, hasToken: !!token, error: String(e.message).slice(0, 300) }); }
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
@@ -104,7 +105,7 @@ module.exports = async (req, res) => {
   if (!token) { console.error('assistant: no OIDC token'); return res.status(503).json({ error: 'unavailable' }); }
 
   try {
-    const reply = await ask(token, messages, body.lang === 'tr' ? 'tr' : 'en', 350);
+    const reply = await ask(token, messages, body.lang === 'tr' ? 'tr' : 'en', 900);
     if (!reply) throw new Error('empty reply');
     return res.status(200).json({ reply });
   } catch (e) {
