@@ -416,7 +416,7 @@ var T={
       etsy:'Etsy paketleri',zsT:'İçerik Paketleri',zsLead:'Markanızı anlatın, biz sosyal medya içeriğinizi markanızın diliyle tasarlayalım. Tek dosya, 5 günde teslim. Paylaşımı siz yaparsınız.',
       cards:[['Starter Paket','8 Instagram postu, her biri için caption ve Canva linki.'],['Standard Paket','12 Instagram postu ve 8 story, caption ve Canva linki.'],['Plus Paket','20 Instagram postu, 12 story ve 4 reel kapağı, caption ve Canva linki.']],
       go:"Etsy'de Gör ↗",zsBtn:"ZOA Studio'yu Etsy'de Aç",zsNote:'Paketler Etsy üzerinden, siparişe özel hazırlanır.',
-      svcN:'hizmet',price:'Fiyat için e-posta at',from:"'den başlayan",ask:'Teklif al',mailSub:'Fiyat talebi',mailBody:function(x){return 'Merhaba ZOA Agency,\n\n'+x+' paketi için fiyat almak istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\n';},
+      svcN:'hizmet',price:'Fiyat için e-posta at',from:"'den başlayan",ask:'Teklif al',mailSub:'Fiyat talebi',mailBody:function(x){return 'Merhaba ZOA Agency,\n\n'+x+' için fiyat almak istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\n';},
       ctaH:'Paketinizi<br><span class="g">Seçin</span>',dEye:'İletişim',dP:'İşletmenize uyan paketi yazın, size fiyat ve planla dönelim.',dBtn:'Bize Yazın',dMail:'Ya da doğrudan e-posta gönderin:',
       dSub:'Paket Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nŞu paketle ilgileniyorum:\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\n',copy:'© 2025 ZOA Agency. Tüm hakları saklıdır.'},
   en:{navS:'Services',navP:'Portfolio',navK:'Packs',navPr:'Process',navC:'Contact',cta:'Get a Quote',eye:'Ready-made Packs',
@@ -424,7 +424,7 @@ var T={
       etsy:'Etsy packs',zsT:'Content Packs',zsLead:'Tell us about your business and we design your social media content in your brand style. One file, delivered in 5 days. You post it yourself.',
       cards:[['Starter Pack','8 Instagram posts, with a caption for each and a Canva link.'],['Standard Pack','12 Instagram posts and 8 stories, with captions and Canva links.'],['Plus Pack','20 Instagram posts, 12 stories and 4 reel covers, with captions and Canva links.']],
       go:'View on Etsy ↗',zsBtn:'Open ZOA Studio on Etsy',zsNote:'Packs are made to order through Etsy.',
-      svcN:'services',price:'Email for pricing',from:' and up',ask:'Get a quote',mailSub:'Price request',mailBody:function(x){return 'Hello ZOA Agency,\n\nI would like a price for the '+x+' package.\n\nBrand / company name:\nWebsite or Instagram:\n';},
+      svcN:'services',price:'Email for pricing',from:' and up',ask:'Get a quote',mailSub:'Price request',mailBody:function(x){return 'Hello ZOA Agency,\n\nI would like a price for: '+x+'.\n\nBrand / company name:\nWebsite or Instagram:\n';},
       ctaH:'Pick Your<br><span class="g">Package</span>',dEye:'Get in touch',dP:'Tell us which package fits your business and we will send you a price and a plan.',dBtn:'Email Us',dMail:'Or email us directly:',
       dSub:'Package Request — ZOA Agency',dBody:'Hello ZOA Agency,\n\nI am interested in this package:\n\nBrand / company name:\nWebsite or Instagram:\n',copy:'© 2025 ZOA Agency. All rights reserved.'}
 };
@@ -463,6 +463,7 @@ window.setLang=function(l){
     var h=a.getAttribute('href').split('#');a.setAttribute('href','index.html'+(l==='tr'?'?lang=tr':'')+(h[1]?'#'+h[1]:''));
   });
   document.querySelectorAll('a[href^="portfolio.html"]').forEach(function(a){a.setAttribute('href','portfolio.html?lang='+l);});
+  document.querySelectorAll('a[href^="packs.html"]').forEach(function(a){a.setAttribute('href','packs.html?lang='+l);});
   var q=new URLSearchParams(location.search);q.set('lang',l);
   history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);
   render();
