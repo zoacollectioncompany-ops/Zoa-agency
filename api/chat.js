@@ -1,6 +1,8 @@
 // ZOA site assistant: answers visitor questions about ZOA Agency.
 // Runs on Vercel and calls AI Gateway with the deployment's own OIDC token, so no API key is stored.
-const MODEL = 'anthropic/claude-haiku-5.5';
+// tried in order; the first one the account can use is remembered
+const MODELS = ['anthropic/claude-haiku-5.5', 'anthropic/claude-haiku-4.5', 'google/gemini-3.6-flash', 'google/gemini-3.1-flash-lite', 'google/gemini-2.5-flash', 'openai/gpt-5-mini', 'openai/gpt-4o-mini'];
+let pick = 0;
 const MAX_TURNS = 10, MAX_CHARS = 600, WINDOW_MS = 10 * 60 * 1000, MAX_PER_WINDOW = 15;
 const hits = new Map();
 
@@ -44,18 +46,26 @@ function limited(ip) {
   return false;
 }
 
-async function ask(token, messages, lang, maxTokens) {
+async function call(token, model, messages, lang, maxTokens) {
   const r = await fetch('https://ai-gateway.vercel.sh/v1/chat/completions', {
     method: 'POST',
     headers: { Authorization: 'Bearer ' + token, 'Content-Type': 'application/json' },
     body: JSON.stringify({
-      model: MODEL, max_tokens: maxTokens, temperature: 0.4,
+      model, max_tokens: maxTokens, temperature: 0.4,
       messages: [{ role: 'system', content: SYSTEM + '\n\nSite language right now: ' + (lang === 'tr' ? 'Turkish' : 'English') + '.' }, ...messages],
     }),
   });
   const data = await r.json().catch(() => ({}));
-  if (!r.ok) { const e = new Error('gateway ' + r.status + ' ' + JSON.stringify(data).slice(0, 300)); e.status = r.status; throw e; }
+  if (!r.ok) { const e = new Error('gateway ' + r.status + ' ' + model + ' ' + JSON.stringify(data).slice(0, 160)); e.status = r.status; throw e; }
   return String(data.choices?.[0]?.message?.content || '').trim();
+}
+async function ask(token, messages, lang, maxTokens) {
+  let last;
+  for (let i = pick; i < MODELS.length; i++) {
+    try { const out = await call(token, MODELS[i], messages, lang, maxTokens); pick = i; return out; }
+    catch (e) { last = e; if (e.status !== 403 && e.status !== 404 && e.status !== 400) throw e; }
+  }
+  throw last;
 }
 
 module.exports = async (req, res) => {
@@ -66,9 +76,14 @@ module.exports = async (req, res) => {
   // health check outside production: confirms the AI connection works
   if (req.method === 'GET') {
     if (process.env.VERCEL_ENV === 'production' || req.query?.ping !== '1') return res.status(200).json({ ok: true });
+    if (req.query.probe === '1') {
+      const out = {};
+      for (const m of MODELS) { try { out[m] = (await call(token, m, [{ role: 'user', content: 'Say ok' }], 'en', 16)).slice(0, 20) || '(empty)'; } catch (e) { out[m] = String(e.message).slice(0, 120); } }
+      return res.status(200).json(out);
+    }
     try {
       const q = typeof req.query.q === 'string' ? req.query.q.slice(0, 200) : 'Hangi hizmetleri veriyorsunuz?';
-      return res.status(200).json({ ok: true, reply: await ask(token, [{ role: 'user', content: q }], req.query.lang === 'en' ? 'en' : 'tr', 300) });
+      return res.status(200).json({ ok: true, model: MODELS[pick], reply: await ask(token, [{ role: 'user', content: q }], req.query.lang === 'en' ? 'en' : 'tr', 300) });
     } catch (e) { return res.status(200).json({ ok: false, hasToken: !!token, error: String(e.message).slice(0, 300) }); }
   }
   if (req.method !== 'POST') return res.status(405).json({ error: 'method' });
