@@ -214,6 +214,7 @@ footer a:hover{color:var(--white);}
   <ul class="nav-links">
     <li><a href="index.html#services" data-i="navS">Services</a></li>
     <li><a href="portfolio.html" class="on" data-i="navP">Portfolio</a></li>
+    <li><a href="packs.html" data-i="navK">Packs</a></li>
     <li><a href="index.html#process" data-i="navPr">Process</a></li>
     <li><a href="index.html#contact" data-i="navC">Contact</a></li>
   </ul>
@@ -439,7 +440,7 @@ var ORDER=['dim','sunrent','nextchair','videostudio','atlantis','badaboom','seki
 PROJECTS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
 
 var T={
-  tr:{navS:'Hizmetler',navP:'Portföy',navPr:'Süreç',navC:'İletişim',cta:'Teklif Al',eye:'Seçilmiş İşler',
+  tr:{navS:'Hizmetler',navP:'Portföy',navK:'Paketler',navPr:'Süreç',navC:'İletişim',cta:'Teklif Al',eye:'Seçilmiş İşler',
       title:'Port<span class="g">föy</span>',desc:'Yaptığımız gerçek projeler, hizmete göre gruplu. Kartlara tıklayarak canlı siteleri inceleyebilirsiniz.',
       back:'← Tüm hizmetler',all:'Tümü',allSub:'Hizmet seçerek o alandaki çalışmaları filtreleyin.',
       sub:'Bu hizmet kapsamında yaptığımız çalışmalar.',visit:'Siteyi incele',live:'Canlı',loading:'Önizleme yükleniyor',soon:'Görseller ekleniyor',
@@ -447,7 +448,7 @@ var T={
       ctaH:'Sıradaki Proje<br><span class="g">Sizin Olsun</span>',dEye:'Ücretsiz Demo',dP:'Çalışmalarımızı beğendiyseniz ücretsiz demo talep edin; markanızı ve hedeflerinizi bize anlatın.',dBtn:'Ücretsiz Demo Al',dMail:'Ya da doğrudan e-posta gönderin:',
       dSub:'Ücretsiz Demo Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nÜcretsiz demo talep etmek istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\nİlgilendiğim hizmet:\nKısaca hedefim:\n',copy:'© 2025 ZOA Agency. Tüm hakları saklıdır.',
       open:'yeni sekmede açılır',concept:'Örnek çalışma',conceptMeta:'Yayında değil'},
-  en:{navS:'Services',navP:'Portfolio',navPr:'Process',navC:'Contact',cta:'Get a Quote',eye:'Selected Work',
+  en:{navS:'Services',navP:'Portfolio',navK:'Packs',navPr:'Process',navC:'Contact',cta:'Get a Quote',eye:'Selected Work',
       title:'Port<span class="g">folio</span>',desc:'Real projects we have built, grouped by service. Click a card to visit the live site.',
       back:'← All services',all:'All',allSub:'Pick a service to filter the work in that area.',
       sub:'Work we have delivered under this service.',visit:'View site',live:'Live',loading:'Loading preview',soon:'Visuals coming',
@@ -584,6 +585,7 @@ window.setLang=function(l){
   document.querySelectorAll('a[href^="index.html"]').forEach(function(a){
     var h=a.getAttribute('href').split('#');a.setAttribute('href','index.html'+(l==='tr'?'?lang=tr':'')+(h[1]?'#'+h[1]:''));
   });
+  document.querySelectorAll('a[href^="packs.html"]').forEach(function(a){a.setAttribute('href','packs.html?lang='+l);});
   var q=new URLSearchParams(location.search);q.set('lang',l);
   history.replaceState(null,'',location.pathname+'?'+q.toString()+location.hash);
   renderFilters();renderGrid();
