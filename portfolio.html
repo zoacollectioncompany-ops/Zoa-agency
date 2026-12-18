@@ -342,7 +342,9 @@ var SERVICES=[
   {k:'sosyal-medya',      tr:'Sosyal Medya Yönetimi',       en:'Social Media Management'},
   {k:'dijital-pazarlama', tr:'Dijital Pazarlama',           en:'Digital Marketing'},
   {k:'seo',               tr:'SEO Yönetimi',                en:'SEO Management'},
-  {k:'entegrasyon',       tr:'Entegrasyonlar',              en:'System Integrations'}
+  {k:'entegrasyon',       tr:'Entegrasyonlar',              en:'System Integrations'},
+  /* ZOA Production: our own games; not one of the 8 service cards on index.html */
+  {k:'oyun',              tr:'Oyun Geliştirme',             en:'Game Development'}
 ];
 
 /* ─────────────────────────────────────────────────────────────
@@ -353,6 +355,19 @@ var SERVICES=[
    d:   one description per service the project is listed under.
    ───────────────────────────────────────────────────────────── */
 var PROJECTS=[
+  {id:'dustbound', name:'DUSTBOUND', url:'https://zoacollectioncompany-ops.itch.io/dustbound', host:'itch.io', frame:false,
+   img:{full:'assets/portfolio/dustbound-cover.webp'},
+   alt:'DUSTBOUND off-road racing game cover',
+   go:{tr:'Itch.io\'da oyna',en:'Play on itch.io'},
+   c:['#1a0f08','#ffd400'],
+   loc:{tr:'ZOA Production · Off-road yarış oyunu',en:'ZOA Production · Off-road racing game'},
+   cats:['oyun','yazilim'],
+   d:{
+    'oyun':{tr:'ZOA Production olarak Godot ile geliştirdiğimiz arcade off-road yarış oyunu. Üç dünyada sekiz pist, altı araç sınıfı, 15 sürücü, şampiyona modu, yedi hava durumu ve Türkçe/İngilizce dil desteği. Windows, macOS ve Linux için itch.io\'da yayında.',
+            en:'An arcade off-road racing game we built in Godot as ZOA Production. Eight tracks across three worlds, six vehicle classes, 15 drivers, a championship mode, seven weather settings and Turkish/English support. Out now on itch.io for Windows, macOS and Linux.'},
+    'yazilim':{tr:'Godot ile baştan sona geliştirdiğimiz kendi oyunumuz: araç fiziği, yapay zekâ rakipler, şampiyona modu ve iki dilli arayüz. Windows, macOS ve Linux için yayında.',
+               en:'Our own game, built end to end in Godot: vehicle physics, AI rivals, a championship mode and a bilingual interface. Released for Windows, macOS and Linux.'}
+   }},
   {id:'sekiz', name:'Sekiz Mimarlık', url:'https://xn--sekizmimarlk-c5b.com/', host:'sekizmimarlık.com', frame:false,
    img:{full:'assets/portfolio/sekiz-mockup.webp'},
    c:['#16110a','#c9a15c'],
@@ -436,7 +451,7 @@ var PROJECTS=[
 ];
 
 /* display order */
-var ORDER=['dim','sunrent','nextchair','videostudio','atlantis','badaboom','sekiz','zoa'];
+var ORDER=['dustbound','dim','sunrent','nextchair','videostudio','atlantis','badaboom','sekiz','zoa'];
 PROJECTS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
 
 var T={
@@ -498,20 +513,20 @@ function card(p,k){
   var tags='';
   if(k==='all'&&p.cats.length>1){tags='<div class="tags">'+p.cats.map(function(c){return '<span>'+esc(svc(c)[lang])+'</span>';}).join('')+'</div>';}
   var pv=(p.img&&p.img.full)
-    ? '<div class="pv full"><img src="'+esc(p.img.full)+'" alt="'+esc(p.name)+' — desktop and mobile" loading="lazy" decoding="async">'+(p.url?'<span class="live">'+t.live+'</span>':'<span class="live concept">'+t.concept+'</span>')+'</div>'
+    ? '<div class="pv full"><img src="'+esc(p.img.full)+'" alt="'+esc(p.alt||(p.name+' — desktop and mobile'))+'" loading="lazy" decoding="async">'+(p.url?'<span class="live">'+t.live+'</span>':'<span class="live concept">'+t.concept+'</span>')+'</div>'
     : '<div class="pv">'+
       '<div class="pv-d">'+((p.frame||p.img)?'<span class="live">'+t.live+'</span>':'')+screen(p,'d')+'</div>'+
       '<div class="pv-m">'+screen(p,'m')+'</div>'+
     '</div>';
   return '<article class="pc'+(p.url?'':' no-link')+'">'+
-    (p.url?'<a class="pc-link" href="'+esc(p.url)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+' — '+t.visit+' ('+t.open+')"></a>':'')+
+    (p.url?'<a class="pc-link" href="'+esc(p.url)+'" target="_blank" rel="noopener" aria-label="'+esc(p.name)+' — '+(p.go?p.go[lang]:t.visit)+' ('+t.open+')"></a>':'')+
     pv+
     '<div class="pc-body">'+
       '<div class="pc-cat">'+esc(s[lang])+'</div>'+
       '<h3 class="pc-t">'+esc(p.name)+'</h3>'+
       '<p class="pc-d">'+esc(desc)+'</p>'+
       tags+
-      '<div class="pc-meta"><span>'+esc(p.loc[lang])+'</span><span class="dot"></span>'+(p.url?'<span class="go">'+t.visit+' ↗</span>':'<span>'+t.conceptMeta+'</span>')+'</div>'+
+      '<div class="pc-meta"><span>'+esc(p.loc[lang])+'</span><span class="dot"></span>'+(p.url?'<span class="go">'+esc(p.go?p.go[lang]:t.visit)+' ↗</span>':'<span>'+t.conceptMeta+'</span>')+'</div>'+
     '</div>'+
   '</article>';
 }
