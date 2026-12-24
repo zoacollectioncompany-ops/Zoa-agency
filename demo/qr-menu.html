@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="robots" content="noindex"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Menu</title><meta name="theme-color" content="#f7f1e8">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
+<script>
+/* ================= ZOA STUDIO · QR MENU TEMPLATE =================
+   EDIT ONLY THIS CONFIG BLOCK FOR EACH CLIENT.
+   Sheet: share as "Anyone with the link · Viewer", paste the ID below.
+   Columns: category_xx, name_xx, desc_xx (one per language), price, tag, photo, available
+   Tags: vegan, gf, bestseller, today, new, spicy  (comma separated)
+   ================================================================= */
+window.MENU_CONFIG = {
+  sheetId: "1b32n9pJj5FL6eshKLgCOiEUyp8lNNgzoASjP9q6Kaao",
+  venue: "Fern & Ember",
+  initials: "F&E",
+  cover: "https://images.unsplash.com/photo-1445116572660-236099ec97a0?w=900&q=75&auto=format&fit=crop",
+  currency: "$",           // shown before the price
+  currencyAfter: false,    // true → 4.50 ₺
+  languages: ["en","tr","de"],
+  hours: { en:"Open daily · 7:30 – 18:00", tr:"Her gün açık · 7:30 – 18:00", de:"Täglich geöffnet · 7:30 – 18:00" },
+  note:  { en:"Ask us about allergens.", tr:"Alerjenler için bize sorun.", de:"Fragen Sie uns nach Allergenen." },
+  colors: { accent:"#c2603a", bg:"#f7f1e8", ink:"#2a211b" }
+};
+</script>
+<style>
+:root{--clay:#c2603a;--cream:#f7f1e8;--ink:#2a211b;--mute:#857869;--line:#2a211b14}
+*{box-sizing:border-box;margin:0;padding:0}html{scroll-behavior:smooth}
+body{font-family:Outfit,system-ui,sans-serif;background:#e9e1d4;color:var(--ink);-webkit-font-smoothing:antialiased}
+.app{max-width:460px;margin:0 auto;background:var(--cream);min-height:100vh;padding-bottom:env(safe-area-inset-bottom)}
+.cover{height:190px;position:relative;background:#cbbfae}.cover img{width:100%;height:100%;object-fit:cover;display:block}.cover:after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,#1c140f99,#0000)}
+.lang{position:absolute;z-index:2;right:14px;top:14px;display:flex;background:#ffffffe6;border-radius:999px;padding:4px;font-size:13px;font-weight:600;backdrop-filter:blur(6px)}
+.lang button{border:0;background:none;font:inherit;padding:6px 11px;border-radius:999px;color:var(--mute);cursor:pointer;text-transform:uppercase}.lang .on{background:var(--ink);color:#fff}
+.head{padding:0 20px;position:relative;margin-top:-34px;z-index:2}.lg{width:68px;height:68px;border-radius:20px;background:var(--clay);color:#fff;display:grid;place-items:center;font-family:Fraunces,serif;font-weight:800;font-size:24px;border:4px solid var(--cream)}
+h1{font-family:Fraunces,serif;font-weight:800;font-size:30px;letter-spacing:-.02em;margin-top:10px}.st{display:flex;align-items:center;gap:8px;color:var(--mute);font-size:14px;margin-top:4px}.st i{width:8px;height:8px;border-radius:50%;background:#3fa45b}
+.sr{margin:16px 20px 0;background:#fff;border-radius:14px;display:flex;align-items:center;gap:10px;padding:0 16px}.sr input{border:0;outline:0;font:inherit;font-size:16px;padding:13px 0;width:100%;background:transparent;color:var(--ink)}
+.cats{display:flex;gap:8px;padding:14px 20px 10px;overflow-x:auto;position:sticky;top:0;background:var(--cream);z-index:3;scrollbar-width:none}.cats::-webkit-scrollbar{display:none}
+.cats a{white-space:nowrap;padding:9px 15px;border-radius:999px;background:#fff;font-size:14px;font-weight:500;color:var(--ink);text-decoration:none}.cats a.on{background:var(--clay);color:#fff}
+.list{padding:0 20px 20px}h2{font-family:Fraunces,serif;font-weight:600;font-size:22px;margin:20px 0 4px;scroll-margin-top:64px}
+.it{display:flex;gap:14px;align-items:center;padding:13px 0;border-bottom:1px solid var(--line)}.it img{width:70px;height:70px;border-radius:14px;object-fit:cover;flex:none;background:#e5dccd}
+.tx{flex:1;min-width:0}.nm{font-weight:600;font-size:16px}.ds{color:var(--mute);font-size:13.5px;margin-top:2px;font-weight:300}
+.tg{display:inline-block;margin:6px 6px 0 0;font-size:11.5px;font-weight:600;color:var(--clay);background:#c2603a17;padding:3px 8px;border-radius:999px}.tg.vegan,.tg.gf{color:#3d7a4a;background:#3d7a4a17}
+.pr{font-weight:600;font-size:16px;white-space:nowrap}.ft{padding:6px 20px 40px;color:var(--mute);font-size:12.5px;line-height:1.6}.ft b{color:var(--ink);font-weight:500}
+.empty{padding:30px 0;color:var(--mute);text-align:center}.sk{height:70px;border-radius:14px;background:linear-gradient(90deg,#eee6d9,#f6efe4,#eee6d9);background-size:200% 100%;animation:sk 1.2s infinite;margin:14px 0}@keyframes sk{to{background-position:-200% 0}}
+.zoa{display:block;text-align:center;color:#b3a796;font-size:11px;letter-spacing:.14em;padding-bottom:24px;text-decoration:none}
+</style></head><body><div class="app">
+<div class="cover"><img id="cover" alt=""><div class="lang" id="lang"></div></div>
+<div class="head"><div class="lg" id="lg"></div><h1 id="venue"></h1><div class="st"><i></i><span id="hours"></span></div></div>
+<label class="sr"><span aria-hidden="true">⌕</span><input id="q" type="search" autocomplete="off"></label>
+<nav class="cats" id="cats"></nav><main class="list" id="list"><div class="sk"></div><div class="sk"></div><div class="sk"></div></main>
+<div class="ft" id="ft"></div><a class="zoa" href="https://zoa-agency.com" target="_blank" rel="noopener">MENU BY ZOA STUDIO</a></div>
+<script>
+(function(){
+const C=window.MENU_CONFIG, R=document.documentElement.style;
+R.setProperty('--clay',C.colors.accent);R.setProperty('--cream',C.colors.bg);R.setProperty('--ink',C.colors.ink);
+const UI={en:{search:"Search the menu",upd:"Prices updated",none:"Nothing found",offline:"Showing the last saved menu"},tr:{search:"Menüde ara",upd:"Fiyatlar güncellendi",none:"Sonuç yok",offline:"Son kaydedilen menü gösteriliyor"},de:{search:"Menü durchsuchen",upd:"Preise aktualisiert",none:"Nichts gefunden",offline:"Zuletzt gespeichertes Menü"},es:{search:"Buscar en el menú",upd:"Precios actualizados",none:"Sin resultados",offline:"Mostrando el último menú guardado"},ru:{search:"Поиск по меню",upd:"Цены обновлены",none:"Ничего не найдено",offline:"Показано последнее сохранённое меню"}};
+const TAG={vegan:{en:"Vegan",tr:"Vegan",de:"Vegan",es:"Vegano",ru:"Веган"},gf:{en:"Gluten free",tr:"Glutensiz",de:"Glutenfrei",es:"Sin gluten",ru:"Без глютена"},bestseller:{en:"★ Bestseller",tr:"★ En çok satan",de:"★ Bestseller",es:"★ Más vendido",ru:"★ Хит"},today:{en:"Baked today",tr:"Bugün pişti",de:"Heute gebacken",es:"Horneado hoy",ru:"Испечено сегодня"},new:{en:"New",tr:"Yeni",de:"Neu",es:"Nuevo",ru:"Новинка"},spicy:{en:"Spicy",tr:"Acılı",de:"Scharf",es:"Picante",ru:"Острое"}};
+const $=id=>document.getElementById(id), esc=s=>String(s||'').replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+let rows=[],lang=(new URLSearchParams(location.search).get('lang'))||localStorage.getItem('zoa_menu_lang')||(navigator.language||'en').slice(0,2);
+if(!C.languages.includes(lang))lang=C.languages[0];
+$('cover').src=C.cover;$('lg').textContent=C.initials;$('venue').textContent=C.venue;document.title=C.venue+' — Menu';
+function csv(t){const out=[];let row=[],f='',q=false;for(let i=0;i<t.length;i++){const c=t[i];if(q){if(c=='"'){if(t[i+1]=='"'){f+='"';i++}else q=false}else f+=c}else if(c=='"')q=true;else if(c==','){row.push(f);f=''}else if(c=='\n'){row.push(f);out.push(row);row=[];f=''}else if(c!='\r')f+=c}if(f||row.length){row.push(f);out.push(row)}const h=out.shift().map(s=>s.trim().toLowerCase());return out.filter(r=>r.some(x=>x.trim())).map(r=>Object.fromEntries(h.map((k,i)=>[k,(r[i]||'').trim()])))}
+const pick=(r,k)=>r[k+'_'+lang]||r[k+'_'+C.languages[0]]||r[k]||'';
+const money=p=>{const n=parseFloat(String(p).replace(',','.'));if(isNaN(n))return esc(p);const s=n.toFixed(2);return C.currencyAfter?s+' '+C.currency:C.currency+s};
+function render(){const u=UI[lang]||UI.en;document.documentElement.lang=lang;$('q').placeholder=u.search;$('hours').textContent=(C.hours[lang]||C.hours[C.languages[0]]||'');
+$('lang').innerHTML=C.languages.length>1?C.languages.map(l=>'<button data-l="'+l+'" class="'+(l==lang?'on':'')+'">'+l+'</button>').join(''):'';
+const q=$('q').value.trim().toLowerCase();const groups=[];const map={};
+rows.filter(r=>(r.available||'yes').toLowerCase()!='no').forEach(r=>{const c=pick(r,'category');const hay=(pick(r,'name')+' '+pick(r,'desc')+' '+c).toLowerCase();if(q&&!hay.includes(q))return;if(!map[c]){map[c]=[];groups.push(c)}map[c].push(r)});
+$('cats').innerHTML=groups.map((c,i)=>'<a href="#c'+i+'" class="'+(i?'':'on')+'">'+esc(c)+'</a>').join('');
+$('list').innerHTML=groups.length?groups.map((c,i)=>'<h2 id="c'+i+'">'+esc(c)+'</h2>'+map[c].map(r=>{const tags=(r.tag||'').split(',').map(t=>t.trim().toLowerCase()).filter(Boolean);return '<div class="it">'+(r.photo?'<img loading="lazy" src="'+esc(r.photo)+'" alt="">':'')+'<div class="tx"><div class="nm">'+esc(pick(r,'name'))+'</div>'+(pick(r,'desc')?'<div class="ds">'+esc(pick(r,'desc'))+'</div>':'')+tags.map(t=>'<span class="tg '+t+'">'+esc((TAG[t]&&(TAG[t][lang]||TAG[t].en))||t)+'</span>').join('')+'</div><div class="pr">'+money(r.price)+'</div></div>'}).join('')).join(''):'<div class="empty">'+u.none+'</div>';
+const ts=localStorage.getItem('zoa_menu_ts');$('ft').innerHTML='<b>'+u.upd+(ts?' · '+new Date(+ts).toLocaleString(lang,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):'')+'</b>'+(window.__offline?'<br>'+u.offline:'')+'<br>'+esc(C.note[lang]||C.note[C.languages[0]]||'');spy();}
+let obs;function spy(){if(obs)obs.disconnect();obs=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){document.querySelectorAll('.cats a').forEach(a=>{const on=a.getAttribute('href')=='#'+e.target.id;a.classList.toggle('on',on);if(on)a.scrollIntoView({inline:'center',block:'nearest'})})}})},{rootMargin:'-70px 0px -70% 0px'});document.querySelectorAll('h2').forEach(h=>obs.observe(h))}
+$('lang').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;lang=b.dataset.l;localStorage.setItem('zoa_menu_lang',lang);render()});
+$('q').addEventListener('input',render);
+const KEY='zoa_menu_csv_'+C.sheetId;
+fetch('https://docs.google.com/spreadsheets/d/'+C.sheetId+'/gviz/tq?tqx=out:csv&t='+Date.now()).then(r=>{if(!r.ok)throw 0;return r.text()}).then(t=>{rows=csv(t);localStorage.setItem(KEY,t);localStorage.setItem('zoa_menu_ts',Date.now());render()}).catch(()=>{const t=localStorage.getItem(KEY);window.__offline=true;rows=t?csv(t):[];render()});
+})();
+</script></body></html>
