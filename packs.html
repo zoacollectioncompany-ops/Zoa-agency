@@ -17,9 +17,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192x192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--bg:#040404;--bg2:#0a0a0a;--bg3:#111;--white:#f5f4f0;--gray:#c0c0c0;--mute:#8a8a86;--dim:#222;--border:rgba(245,244,240,0.07);--line:rgba(245,244,240,0.12);--ease:cubic-bezier(.16,1,.3,1);}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -241,6 +240,8 @@ footer a:hover{color:var(--white);}
 @media(max-width:1000px){.kp-grid{grid-template-columns:1fr;}}
 @media(max-width:900px){.zs-grid{grid-template-columns:1fr;}.kp-head{gap:18px;}.kp-ic{width:64px;height:64px;}.kp-ic svg{width:30px;height:30px;}.kp-card{padding:30px 22px;}.kp-sec+.kp-sec{margin-top:80px;padding-top:56px;}.kp-p .btn-f{width:100%;}}
 </style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sub.css">
 </head>
 <body>
 
@@ -307,7 +308,7 @@ footer a:hover{color:var(--white);}
 
 <footer>
   <a href="index.html" aria-label="ZOA Agency"><img src="assets/zoa-logo.png" alt="ZOA Agency" width="123" height="22" style="height:22px;width:auto;display:block"></a>
-  <span data-i="copy">© 2025 ZOA Agency. All rights reserved.</span>
+  <span data-i="copy">© 2026 ZOA Agency. All rights reserved.</span>
   <a href="mailto:zoacollectioncompany@gmail.com">zoacollectioncompany@gmail.com</a>
 </footer>
 
@@ -418,7 +419,7 @@ var T={
       go:"Etsy'de Gör ↗",zsBtn:"ZOA Studio'yu Etsy'de Aç",zsNote:'Paketler Etsy üzerinden, siparişe özel hazırlanır.',
       svcN:'hizmet',price:'Fiyat için e-posta at',from:"'den başlayan",ask:'Teklif al',mailSub:'Fiyat talebi',mailBody:function(x){return 'Merhaba ZOA Agency,\n\n'+x+' için fiyat almak istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\n';},
       ctaH:'Paketinizi<br><span class="g">Seçin</span>',dEye:'İletişim',dP:'İşletmenize uyan paketi yazın, size fiyat ve planla dönelim.',dBtn:'Bize Yazın',dMail:'Ya da doğrudan e-posta gönderin:',
-      dSub:'Paket Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nŞu paketle ilgileniyorum:\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\n',copy:'© 2025 ZOA Agency. Tüm hakları saklıdır.'},
+      dSub:'Paket Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nŞu paketle ilgileniyorum:\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\n',copy:'© '+new Date().getFullYear()+' ZOA Agency. Tüm hakları saklıdır.'},
   en:{navS:'Services',navP:'Portfolio',navK:'Packages',navPr:'Process',navC:'Contact',cta:'Get a Quote',eye:'Ready-made Packages',
       title:'Pack<span class="g">ages</span>',desc:'Content packages on our Etsy shop first, then our Telegram, Instagram, YouTube and ad video packages.',back:'← All services',
       etsy:'Etsy packages',zsT:'Content Packages',zsLead:'Tell us about your business and we design your social media content in your brand style. One file, delivered in 5 days. You post it yourself.',
@@ -426,7 +427,7 @@ var T={
       go:'View on Etsy ↗',zsBtn:'Open ZOA Studio on Etsy',zsNote:'Packages are made to order through Etsy.',
       svcN:'services',price:'Email for pricing',from:' and up',ask:'Get a quote',mailSub:'Price request',mailBody:function(x){return 'Hello ZOA Agency,\n\nI would like a price for: '+x+'.\n\nBrand / company name:\nWebsite or Instagram:\n';},
       ctaH:'Pick Your<br><span class="g">Package</span>',dEye:'Get in touch',dP:'Tell us which package fits your business and we will send you a price and a plan.',dBtn:'Email Us',dMail:'Or email us directly:',
-      dSub:'Package Request — ZOA Agency',dBody:'Hello ZOA Agency,\n\nI am interested in this package:\n\nBrand / company name:\nWebsite or Instagram:\n',copy:'© 2025 ZOA Agency. All rights reserved.'}
+      dSub:'Package Request — ZOA Agency',dBody:'Hello ZOA Agency,\n\nI am interested in this package:\n\nBrand / company name:\nWebsite or Instagram:\n',copy:'© '+new Date().getFullYear()+' ZOA Agency. All rights reserved.'}
 };
 var META={en:{t:'Packages | ZOA Agency',d:'ZOA Agency packages: content packages on Etsy, plus Telegram, Instagram, YouTube and ad video packages.'},tr:{t:'Paketler | ZOA Agency',d:'ZOA Agency paketleri: Etsy içerik paketleri ile Telegram, Instagram, YouTube ve reklam videosu paketleri.'}};
 
@@ -475,5 +476,6 @@ setLang(lang);
 if(location.hash){var el=document.getElementById(decodeURIComponent(location.hash.slice(1)));if(el)requestAnimationFrame(function(){el.scrollIntoView();});}
 })();
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>

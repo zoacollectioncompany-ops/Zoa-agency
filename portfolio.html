@@ -17,9 +17,8 @@
 <link rel="icon" type="image/png" sizes="192x192" href="/assets/favicon/favicon-192x192.png?v=2">
 <link rel="apple-touch-icon" sizes="180x180" href="/assets/favicon/apple-touch-icon.png?v=2">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="preload" as="font" type="font/woff2" href="assets/fonts/dm-sans-latin-wght-normal.woff2" crossorigin>
+<link rel="stylesheet" href="assets/fonts/fonts.css">
 <style>
 :root{--bg:#040404;--bg2:#0a0a0a;--bg3:#111;--white:#f5f4f0;--gray:#c0c0c0;--mute:#8a8a86;--dim:#222;--border:rgba(245,244,240,0.07);--line:rgba(245,244,240,0.12);--ease:cubic-bezier(.16,1,.3,1);}
 *{margin:0;padding:0;box-sizing:border-box;}
@@ -206,6 +205,8 @@ footer a:hover{color:var(--white);}
   .reveal,.pc{opacity:1;transform:none;}
 }
 </style>
+<link rel="stylesheet" href="assets/site.css">
+<link rel="stylesheet" href="assets/sub.css">
 </head>
 <body>
 
@@ -271,7 +272,7 @@ footer a:hover{color:var(--white);}
 
 <footer>
   <a href="index.html" aria-label="ZOA Agency"><img src="assets/zoa-logo.png" alt="ZOA Agency" width="123" height="22" style="height:22px;width:auto;display:block"></a>
-  <span data-i="copy">© 2025 ZOA Agency. All rights reserved.</span>
+  <span data-i="copy">© 2026 ZOA Agency. All rights reserved.</span>
   <a href="mailto:zoacollectioncompany@gmail.com">zoacollectioncompany@gmail.com</a>
 </footer>
 
@@ -461,7 +462,7 @@ var T={
       sub:'Bu hizmet kapsamında yaptığımız çalışmalar.',visit:'Siteyi incele',live:'Canlı',loading:'Önizleme yükleniyor',soon:'Görseller ekleniyor',
       eT:'Bu alandaki çalışmalar yakında burada',eP:'Bu hizmette yürüttüğümüz projeleri hazırlıyoruz. Markanız için neler yapabileceğimizi konuşmak isterseniz bize yazın.',eB:'Teklif Al',
       ctaH:'Sıradaki Proje<br><span class="g">Sizin Olsun</span>',dEye:'Ücretsiz Demo',dP:'Çalışmalarımızı beğendiyseniz ücretsiz demo talep edin; markanızı ve hedeflerinizi bize anlatın.',dBtn:'Ücretsiz Demo Al',dMail:'Ya da doğrudan e-posta gönderin:',
-      dSub:'Ücretsiz Demo Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nÜcretsiz demo talep etmek istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\nİlgilendiğim hizmet:\nKısaca hedefim:\n',copy:'© 2025 ZOA Agency. Tüm hakları saklıdır.',
+      dSub:'Ücretsiz Demo Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nÜcretsiz demo talep etmek istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\nİlgilendiğim hizmet:\nKısaca hedefim:\n',copy:'© '+new Date().getFullYear()+' ZOA Agency. Tüm hakları saklıdır.',
       open:'yeni sekmede açılır',concept:'Örnek çalışma',conceptMeta:'Yayında değil'},
   en:{navS:'Services',navP:'Portfolio',navK:'Packages',navPr:'Process',navC:'Contact',cta:'Get a Quote',eye:'Selected Work',
       title:'Port<span class="g">folio</span>',desc:'Real projects we have built, grouped by service. Click a card to visit the live site.',
@@ -469,7 +470,7 @@ var T={
       sub:'Work we have delivered under this service.',visit:'View site',live:'Live',loading:'Loading preview',soon:'Visuals coming',
       eT:'Work in this area is coming soon',eP:'We are preparing the projects we have run under this service. If you would like to talk about what we can do for your brand, get in touch.',eB:'Get a Quote',
       ctaH:'Your Project<br><span class="g">Could Be Next</span>',dEye:'Free Demo',dP:'Liked what you saw? Request a free demo and tell us about your brand and goals.',dBtn:'Get a Free Demo',dMail:'Or email us directly:',
-      dSub:'Free Demo Request — ZOA Agency',dBody:'Hello ZOA Agency,\n\nI would like to request a free demo.\n\nBrand / company name:\nWebsite or Instagram:\nService I am interested in:\nMy goal in short:\n',copy:'© 2025 ZOA Agency. All rights reserved.',
+      dSub:'Free Demo Request — ZOA Agency',dBody:'Hello ZOA Agency,\n\nI would like to request a free demo.\n\nBrand / company name:\nWebsite or Instagram:\nService I am interested in:\nMy goal in short:\n',copy:'© '+new Date().getFullYear()+' ZOA Agency. All rights reserved.',
       open:'opens in a new tab',concept:'Sample work',conceptMeta:'Not live'}
 };
 
@@ -623,5 +624,6 @@ setLang(lang);
 if(location.hash){requestAnimationFrame(function(){var top=$('fbar').getBoundingClientRect().top+scrollY-62;scrollTo({top:Math.max(0,top)});});}
 })();
 </script>
+<script src="assets/site.js" defer></script>
 </body>
 </html>
