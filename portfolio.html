@@ -344,6 +344,8 @@ var SERVICES=[
   {k:'dijital-pazarlama', tr:'Dijital Pazarlama',           en:'Digital Marketing'},
   {k:'seo',               tr:'SEO Yönetimi',                en:'SEO Management'},
   {k:'entegrasyon',       tr:'Entegrasyonlar',              en:'System Integrations'},
+  /* Ready-made demos sold as packages on Etsy (ZoaStudioCo); not client work */
+  {k:'demo',              tr:'Demo Şablonlar',              en:'Demo Templates'},
   /* ZOA Production: our own games; not one of the 8 service cards on index.html */
   {k:'oyun',              tr:'Oyun Geliştirme',             en:'Game Development'}
 ];
@@ -448,18 +450,54 @@ var PROJECTS=[
            en:'Instagram growth work for @dim_interiors, a bespoke joinery, doors and interior fit-out firm operating since 1966.'},
     'dijital-pazarlama':{tr:'@dim_interiors için organik içeriği destekleyen Meta reklam stratejisi.',
            en:'A Meta ads strategy supporting organic content for @dim_interiors.'}
+   }},
+  {id:'demo-salon', name:'Maison Vela · Salon demo', url:'https://zoa-agency.com/demo/salon.html', host:'zoa-agency.com/demo', frame:true,
+   go:{tr:'Demoyu aç',en:'Open demo'},
+   c:['#f4efe7','#1d2a23'],
+   loc:{tr:'ZOA Studio · Demo şablon · Kuaför ve güzellik salonu',en:'ZOA Studio · Demo template · Hair & beauty salon'},
+   cats:['demo'],
+   d:{
+    'demo':{tr:'Kuaför, tırnak ve cilt bakımı salonları için hazır site: randevu butonu, hizmet ve fiyat menüsü, galeri, çalışma saatleri ve harita. Demo bir markadır; müşterinin logosu, renkleri ve fotoğraflarıyla uyarlanır.',
+           en:'A ready-made site for hair, nail and skin salons: booking button, service and price menu, gallery, opening hours and map. A demo brand, adapted to each client\'s logo, colours and photos.'}
+   }},
+  {id:'demo-estate', name:'Harlow & Reed · Real estate demo', url:'https://zoa-agency.com/demo/real-estate.html', host:'zoa-agency.com/demo', frame:true,
+   go:{tr:'Demoyu aç',en:'Open demo'},
+   c:['#0e1b2c','#c2a36b'],
+   loc:{tr:'ZOA Studio · Demo şablon · Emlak ofisi',en:'ZOA Studio · Demo template · Real estate agency'},
+   cats:['demo'],
+   d:{
+    'demo':{tr:'Emlakçılar için hazır site: ilan kartları, arama alanı, ücretsiz değerleme formu ve iletişim butonları. Demo bir markadır; müşterinin portföyü ve fotoğraflarıyla uyarlanır.',
+           en:'A ready-made site for realtors: listing cards, a search-style banner, a free valuation form and contact buttons. A demo brand, adapted to each client\'s listings and photos.'}
+   }},
+  {id:'demo-cafe', name:'Fern & Ember · Cafe demo', url:'https://zoa-agency.com/demo/cafe.html', host:'zoa-agency.com/demo', frame:true,
+   go:{tr:'Demoyu aç',en:'Open demo'},
+   c:['#f7f1e8','#c2603a'],
+   loc:{tr:'ZOA Studio · Demo şablon · Kafe ve fırın',en:'ZOA Studio · Demo template · Cafe & bakery'},
+   cats:['demo'],
+   d:{
+    'demo':{tr:'Kafe ve fırınlar için hazır site: öne çıkan ürünler ve fiyatlar, hikâye bölümü, çalışma saatleri, harita ve masadaki QR menüye bağlantı. Demo bir markadır.',
+           en:'A ready-made site for cafes and bakeries: house favourites with prices, a story section, opening hours, map and a link to the table QR menu. A demo brand.'}
+   }},
+  {id:'demo-qrmenu', name:'Fern & Ember · QR menu demo', url:'https://zoa-agency.com/demo/qr-menu.html', host:'zoa-agency.com/demo', frame:true,
+   go:{tr:'Demoyu aç',en:'Open demo'},
+   c:['#f7f1e8','#c2603a'],
+   loc:{tr:'ZOA Studio · Demo şablon · QR dijital menü',en:'ZOA Studio · Demo template · QR digital menu'},
+   cats:['demo'],
+   d:{
+    'demo':{tr:'Masadaki QR kodla açılan çok dilli dijital menü. Fiyatlar Google Sheets tablosundan canlı okunur; tabloda bir fiyatı değiştirmek menüyü günceller. Demo bir markadır.',
+           en:'A multi-language digital menu opened from the table QR code. Prices are read live from a Google Sheet, so changing a price there updates the menu. A demo brand.'}
    }}
 ];
 
 /* display order */
-var ORDER=['dustbound','dim','sunrent','nextchair','videostudio','atlantis','badaboom','sekiz','zoa'];
+var ORDER=['dustbound','dim','sunrent','nextchair','videostudio','atlantis','badaboom','sekiz','zoa','demo-salon','demo-estate','demo-cafe','demo-qrmenu'];
 PROJECTS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
 
 var T={
   tr:{navS:'Hizmetler',navP:'Portföy',navK:'Paketler',navPr:'Süreç',navC:'İletişim',cta:'Teklif Al',eye:'Seçilmiş İşler',
       title:'Port<span class="g">föy</span>',desc:'Yaptığımız gerçek projeler, hizmete göre gruplu. Kartlara tıklayarak canlı siteleri inceleyebilirsiniz.',
       back:'← Tüm hizmetler',all:'Tümü',allSub:'Hizmet seçerek o alandaki çalışmaları filtreleyin.',
-      sub:'Bu hizmet kapsamında yaptığımız çalışmalar.',visit:'Siteyi incele',live:'Canlı',loading:'Önizleme yükleniyor',soon:'Görseller ekleniyor',
+      sub:'Bu hizmet kapsamında yaptığımız çalışmalar.',demoSub:'Paket olarak sipariş edilebilen hazır demo siteler; her biri müşterinin kendi markasına göre uyarlanır.',visit:'Siteyi incele',live:'Canlı',loading:'Önizleme yükleniyor',soon:'Görseller ekleniyor',
       eT:'Bu alandaki çalışmalar yakında burada',eP:'Bu hizmette yürüttüğümüz projeleri hazırlıyoruz. Markanız için neler yapabileceğimizi konuşmak isterseniz bize yazın.',eB:'Teklif Al',
       ctaH:'Sıradaki Proje<br><span class="g">Sizin Olsun</span>',dEye:'Ücretsiz Demo',dP:'Çalışmalarımızı beğendiyseniz ücretsiz demo talep edin; markanızı ve hedeflerinizi bize anlatın.',dBtn:'Ücretsiz Demo Al',dMail:'Ya da doğrudan e-posta gönderin:',
       dSub:'Ücretsiz Demo Talebi — ZOA Agency',dBody:'Merhaba ZOA Agency,\n\nÜcretsiz demo talep etmek istiyorum.\n\nMarka / firma adı:\nWeb sitesi veya Instagram:\nİlgilendiğim hizmet:\nKısaca hedefim:\n',copy:'© '+new Date().getFullYear()+' ZOA Agency. Tüm hakları saklıdır.',
@@ -467,7 +505,7 @@ var T={
   en:{navS:'Services',navP:'Portfolio',navK:'Packages',navPr:'Process',navC:'Contact',cta:'Get a Quote',eye:'Selected Work',
       title:'Port<span class="g">folio</span>',desc:'Real projects we have built, grouped by service. Click a card to visit the live site.',
       back:'← All services',all:'All',allSub:'Pick a service to filter the work in that area.',
-      sub:'Work we have delivered under this service.',visit:'View site',live:'Live',loading:'Loading preview',soon:'Visuals coming',
+      sub:'Work we have delivered under this service.',demoSub:'Ready-made demo sites you can order as a package, each adapted to the client\'s own brand.',visit:'View site',live:'Live',loading:'Loading preview',soon:'Visuals coming',
       eT:'Work in this area is coming soon',eP:'We are preparing the projects we have run under this service. If you would like to talk about what we can do for your brand, get in touch.',eB:'Get a Quote',
       ctaH:'Your Project<br><span class="g">Could Be Next</span>',dEye:'Free Demo',dP:'Liked what you saw? Request a free demo and tell us about your brand and goals.',dBtn:'Get a Free Demo',dMail:'Or email us directly:',
       dSub:'Free Demo Request — ZOA Agency',dBody:'Hello ZOA Agency,\n\nI would like to request a free demo.\n\nBrand / company name:\nWebsite or Instagram:\nService I am interested in:\nMy goal in short:\n',copy:'© '+new Date().getFullYear()+' ZOA Agency. All rights reserved.',
@@ -537,7 +575,7 @@ function renderGrid(){
   var list=PROJECTS.filter(function(p){return active==='all'||p.cats.indexOf(active)>-1;});
   var s=svc(active);
   $('wCat').textContent=active==='all'?t.all:s[lang];
-  $('wSub').textContent=active==='all'?t.allSub:t.sub;
+  $('wSub').textContent=active==='all'?t.allSub:(active==='demo'&&t.demoSub?t.demoSub:t.sub);
   if(!list.length){
     var idx=SERVICES.indexOf(s)+1;
     grid.style.display='block';
