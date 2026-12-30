@@ -248,6 +248,7 @@ footer a:hover{color:var(--white);}
   <div class="grid" id="grid"></div>
   <noscript>
     <p style="color:#c0c0c0;line-height:2">
+      <a href="https://vitringaleri.vercel.app/">Vitrin</a> ·
       <a href="https://zoa-agency.com/">ZOA Agency</a> ·
       <a href="https://atlantistadilat.com/">Atlantis Tadilat</a> ·
       <a href="https://www.badaboomcnx.com/">BadaBoom Techno Club</a> ·
@@ -357,6 +358,16 @@ var SERVICES=[
    d:   one description per service the project is listed under.
    ───────────────────────────────────────────────────────────── */
 var PROJECTS=[
+  {id:'vitrin', name:'Vitrin', url:'https://vitringaleri.vercel.app/', host:'vitringaleri.vercel.app', frame:false,
+   img:{full:'assets/portfolio/vitrin-mockup.webp'},
+   alt:'Vitrin oto galeri takip paneli — masaüstü ve mobil',
+   c:['#050506','#f5f4f0'],
+   loc:{tr:'ZOA ürünü · Oto galeriler için takip paneli (SaaS)',en:'ZOA product · Tracking panel for car dealerships (SaaS)'},
+   cats:['yazilim'],
+   d:{
+    'yazilim':{tr:'Oto galeriler için baştan sona kendi geliştirdiğimiz SaaS ürünü. Araç stoğu ve araç başına kâr, hazırlık hattı, ekspertiz şeması, senet ve çek takibi, kapora ve takas, ortaklı araçlar, müşteri talep linki, kasa ve raporlar tek panelde. Tarayıcıdan çalışır, kurulum gerektirmez; ilk ay ücretsiz, sonrası aylık abonelik.',
+               en:'Our own SaaS product for car dealerships, built end to end in-house. Stock and per-car profit, a prep pipeline, inspection diagrams, promissory note and cheque tracking, deposits and trade-ins, partner-owned cars, a customer request link, cash book and reports in one panel. Runs in the browser with no install; first month free, then a monthly subscription.'}
+   }},
   {id:'dustbound', name:'DUSTBOUND', url:'https://zoacollectioncompany-ops.itch.io/dustbound', host:'itch.io', frame:false,
    img:{full:'assets/portfolio/dustbound-cover.webp'},
    alt:'DUSTBOUND off-road racing game cover',
@@ -489,7 +500,7 @@ var PROJECTS=[
 ];
 
 /* display order */
-var ORDER=['dustbound','dim','sunrent','nextchair','videostudio','atlantis','badaboom','sekiz','zoa','demo-salon','demo-estate','demo-cafe','demo-qrmenu'];
+var ORDER=['vitrin','dustbound','dim','sunrent','nextchair','videostudio','atlantis','badaboom','sekiz','zoa','demo-salon','demo-estate','demo-cafe','demo-qrmenu'];
 PROJECTS.sort(function(a,b){return ORDER.indexOf(a.id)-ORDER.indexOf(b.id);});
 
 var T={
